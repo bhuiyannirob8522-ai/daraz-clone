@@ -68,7 +68,7 @@ export default async function ProductPage({
           <ul className="mt-4 space-y-1 text-sm text-gray-600">
             <li>🚚 Delivery: 2–5 days, all over Bangladesh (free over ৳1,000)</li>
             <li>💵 Cash on Delivery available</li>
-            <li>📱 bKash payment accepted</li>
+            <li>💵 Cash on Delivery — পণ্য হাতে পেয়ে টাকা দিন</li>
             <li>↩️ 7-day easy return</li>
           </ul>
           <div className="mt-6">

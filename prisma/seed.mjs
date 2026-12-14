@@ -45,7 +45,15 @@ async function main() {
   for (const [slug, name, category, price, comparePrice, stock, isFlashSale] of PRODUCTS) {
     await prisma.product.upsert({
       where: { slug },
-      update: { name, category, price, comparePrice, stock, isFlashSale },
+      update: {
+        name,
+        category,
+        price,
+        comparePrice,
+        stock,
+        isFlashSale,
+        description: `${name} — genuine product with official warranty, delivered all over Bangladesh. Cash on Delivery available all over Bangladesh.`,
+      },
       create: {
         slug,
         name,
@@ -54,7 +62,7 @@ async function main() {
         comparePrice,
         stock,
         isFlashSale,
-        description: `${name} — genuine product with official warranty, delivered all over Bangladesh. Cash on Delivery and bKash accepted.`,
+        description: `${name} — genuine product with official warranty, delivered all over Bangladesh. Cash on Delivery available all over Bangladesh.`,
         imageUrl: `https://picsum.photos/seed/${slug}/600/600`,
         rating: 4.2 + (slug.length % 7) / 10,
         soldCount: 120 + slug.length * 37,

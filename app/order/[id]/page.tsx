@@ -37,7 +37,7 @@ export default async function OrderConfirmationPage({
         ))}
       </ul>
       <div className="mt-3 flex justify-between border-t pt-3 font-bold">
-        <span>Total ({order.paymentMethod === "COD" ? "Cash on Delivery" : "bKash"})</span>
+        <span>Total (Cash on Delivery)</span>
         <span className="text-[#f85606]">{formatBDT(order.total)}</span>
       </div>
 

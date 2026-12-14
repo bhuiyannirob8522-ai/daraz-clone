@@ -21,7 +21,7 @@ export const checkoutSchema = z.object({
     .trim()
     .regex(/^(?:\+?880)?01[3-9]\d{8}$/, "Enter a valid Bangladeshi mobile number"),
   address: z.string().trim().min(8).max(300),
-  paymentMethod: z.enum(["COD", "BKASH"]),
+  paymentMethod: z.literal("COD").default("COD"), // Cash on Delivery only
   items: z
     .array(
       z.object({

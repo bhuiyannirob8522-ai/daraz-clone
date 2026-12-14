@@ -23,7 +23,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     <div className="grid gap-4 md:grid-cols-[200px_1fr]">
       <aside className="h-fit rounded bg-[#172337] p-4 text-white">
         <p className="font-extrabold">
-          daraz<span className="text-[#f85606]">.</span> admin
+          🏔️ MOUNT<span className="text-[#f85606]">.</span> admin
         </p>
         <p className="mb-4 text-xs text-gray-400">{admin.email}</p>
         <nav className="flex gap-2 overflow-x-auto md:flex-col">

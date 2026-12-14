@@ -1,4 +1,4 @@
-// Daraz-clone data model. Schema is the source of truth
+// MOUNT data model. Schema is the source of truth
 // (ECC skills/database-migrations): change schema -> run migration/db push,
 // never hand-edit a production database. Seed data lives in prisma/seed.mjs,
 // separate from schema changes.
@@ -48,7 +48,7 @@ model Order {
   customerName  String
   phone         String
   address       String
-  paymentMethod String // COD | BKASH
+  paymentMethod String // COD (Cash on Delivery only)
   status        String      @default("PENDING") // PENDING|CONFIRMED|SHIPPED|DELIVERED|CANCELLED
   total         Int // BDT, recomputed server-side at checkout
   createdAt     DateTime    @default(now())

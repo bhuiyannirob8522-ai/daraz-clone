@@ -15,7 +15,7 @@ export default function CheckoutPage() {
     customerName: "",
     phone: "",
     address: "",
-    paymentMethod: "COD" as "COD" | "BKASH",
+    paymentMethod: "COD" as const,
   });
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -127,25 +127,9 @@ export default function CheckoutPage() {
                 }
               />
               💵 Cash on Delivery
-            </label>
-            <label className="flex flex-1 cursor-pointer items-center gap-2 rounded border p-3 has-checked:border-[#f85606] has-checked:bg-orange-50">
-              <input
-                type="radio"
-                name="paymentMethod"
-                checked={formData.paymentMethod === "BKASH"}
-                onChange={() =>
-                  setFormData((previous) => ({ ...previous, paymentMethod: "BKASH" }))
-                }
-              />
-              📱 bKash
+              <span className="text-sm text-gray-500">— পণ্য হাতে পেয়ে টাকা দিন</span>
             </label>
           </div>
-          {formData.paymentMethod === "BKASH" && (
-            <p className="mt-2 text-sm text-gray-600">
-              After placing the order, send the total to our bKash merchant number
-              and keep the transaction ID — we will confirm by phone.
-            </p>
-          )}
         </fieldset>
         <button
           type="submit"

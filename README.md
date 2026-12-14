@@ -1,6 +1,6 @@
-# Daraz Clone — E-commerce Website
+# MOUNT — E-commerce Website
 
-A Daraz-style Bangladeshi e-commerce site built with **Next.js (App Router) +
+MOUNT, a Bangladeshi e-commerce site (originally built Daraz-style, now rebranded) built with **Next.js (App Router) +
 TypeScript + Tailwind CSS + Prisma**, following the ECC toolkit workflows
 (plan-first, frontend/backend patterns, API design, security review).
 
@@ -10,7 +10,7 @@ TypeScript + Tailwind CSS + Prisma**, following the ECC toolkit workflows
 - Header with search, category navigation, hero banner
 - ⚡ Flash Sale section with live countdown
 - Product grid + product detail pages (prices in ৳ BDT)
-- Cart, checkout (Cash on Delivery + bKash), order confirmation
+- Cart, checkout (Cash on Delivery only), order confirmation
 - Sign up / log in, "My Orders" account page
 
 **Admin panel** (`/admin`, separate and protected)
@@ -74,7 +74,7 @@ SQLite files do not persist on Vercel, so production needs hosted Postgres:
 ```bash
 git init
 git add .
-git commit -m "Daraz clone e-commerce"
+git commit -m "MOUNT e-commerce"
 # create an empty repo on github.com, then:
 git remote add origin https://github.com/YOUR-USERNAME/daraz-clone.git
 git push -u origin main

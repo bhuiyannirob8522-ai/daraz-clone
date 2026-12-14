@@ -33,15 +33,19 @@ interface CartContextValue {
 }
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
-const STORAGE_KEY = "daraz-clone-cart";
+const STORAGE_KEY = "mount-cart";
+const LEGACY_STORAGE_KEY = "daraz-clone-cart"; // pre-MOUNT rename; migrated once
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved =
+        localStorage.getItem(STORAGE_KEY) ??
+        localStorage.getItem(LEGACY_STORAGE_KEY);
       if (saved) setItems(JSON.parse(saved) as CartItem[]);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {
       // Corrupt cart storage should never break the shop.
     }

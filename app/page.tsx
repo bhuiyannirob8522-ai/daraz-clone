@@ -18,13 +18,13 @@ export default async function HomePage() {
     <div className="space-y-6">
       {/* Hero banner */}
       <section className="overflow-hidden rounded bg-gradient-to-r from-[#f85606] to-[#ff8a3d] p-6 text-white sm:p-10">
-        <p className="text-sm font-semibold uppercase tracking-wide">11.11 Big Sale</p>
+        <p className="text-sm font-semibold uppercase tracking-wide">🏔️ MOUNT Big Sale</p>
         <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">
           সারাদেশে সেরা অফার, ঘরে বসেই!
         </h1>
         <p className="mt-2 max-w-xl text-white/90">
-          Electronics, fashion, groceries and more — Cash on Delivery and bKash,
-          delivery all over Bangladesh.
+          MOUNT-এ ইলেকট্রনিক্স, ফ্যাশন, মুদি পণ্য আরও অনেক কিছু — Cash on Delivery,
+          সারাদেশে ডেলিভারি।
         </p>
         <Link
           href="/search"

@@ -28,19 +28,26 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 shadow">
+      <div className="bg-[#172337] text-center text-xs font-semibold text-white">
+        <p className="mx-auto max-w-6xl px-3 py-1.5">
+          🏔️ MOUNT Big Sale চলছে! ৳1,000+ অর্ডারে FREE ডেলিভারি · 💵 Cash on
+          Delivery সারাদেশে
+        </p>
+      </div>
       <div className="bg-[#f85606] text-white">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-3 py-3 sm:gap-6 sm:px-4">
-          <Link href="/" className="shrink-0 text-2xl font-extrabold italic tracking-tight">
-            daraz<span className="text-yellow-300">.</span>
-            <span className="ml-1 hidden align-middle text-[10px] font-semibold not-italic sm:inline">
-              CLONE
-            </span>
+          <Link
+            href="/"
+            className="shrink-0 text-2xl font-extrabold tracking-tight"
+            aria-label="MOUNT home"
+          >
+            🏔️ MOUNT<span className="text-yellow-300">.</span>
           </Link>
           <form action="/search" className="flex flex-1 overflow-hidden rounded bg-white">
             <input
               name="q"
               type="search"
-              placeholder="Search in Daraz Clone"
+              placeholder="Search in MOUNT"
               className="w-full px-3 py-2 text-sm text-gray-800 outline-none"
               aria-label="Search products"
             />
@@ -61,7 +68,7 @@ export function Header() {
             )}
           </Link>
           {user ? (
-            <div className="hidden items-center gap-3 text-sm sm:flex">
+            <div className="flex items-center gap-3 text-sm">
               <Link href="/account" className="font-semibold">
                 {user.name}
               </Link>
@@ -75,9 +82,11 @@ export function Header() {
               </button>
             </div>
           ) : (
-            <div className="hidden shrink-0 gap-3 text-sm font-semibold sm:flex">
+            <div className="flex shrink-0 gap-3 text-sm font-semibold">
               <Link href="/login">Login</Link>
-              <Link href="/signup">Sign Up</Link>
+              <Link href="/signup" className="hidden sm:inline">
+                Sign Up
+              </Link>
             </div>
           )}
         </div>
@@ -97,7 +106,7 @@ export function Header() {
             </Link>
           ))}
           <span className="ml-auto hidden whitespace-nowrap text-gray-500 md:inline">
-            Cash on Delivery · bKash · সারাদেশে ডেলিভারি
+            💵 Cash on Delivery · 🚚 সারাদেশে ডেলিভারি
           </span>
         </div>
       </nav>

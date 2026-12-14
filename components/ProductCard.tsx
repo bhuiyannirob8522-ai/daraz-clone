@@ -23,7 +23,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group overflow-hidden rounded bg-white shadow-sm transition hover:shadow-md"
+      className="group overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div className="relative aspect-square">
         <Image
@@ -54,6 +54,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         )}
         <p className="mt-1 text-xs text-gray-500">
           ⭐ {product.rating.toFixed(1)} · {product.soldCount.toLocaleString()} sold
+        </p>
+        <p className="mt-1.5 inline-block rounded bg-green-50 px-1.5 py-0.5 text-[11px] font-semibold text-green-700">
+          💵 Cash on Delivery
         </p>
       </div>
     </Link>

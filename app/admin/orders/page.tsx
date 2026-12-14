@@ -49,7 +49,7 @@ export default async function AdminOrdersPage() {
                       .map((item) => `${item.product.name} ×${item.quantity}`)
                       .join(", ")}
                   </td>
-                  <td className="p-3">{order.paymentMethod === "COD" ? "Cash on Delivery" : "bKash"}</td>
+                  <td className="p-3">Cash on Delivery</td>
                   <td className="p-3 font-bold">{formatBDT(order.total)}</td>
                   <td className="p-3">
                     <OrderStatusSelect orderId={order.id} currentStatus={order.status} />
