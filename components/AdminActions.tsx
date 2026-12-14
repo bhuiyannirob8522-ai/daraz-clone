@@ -6,16 +6,22 @@ export function DeleteProductButton({ productId, productName }: { productId: str
   const [isDeleting, setIsDeleting] = useState(false);
 
   async function handleDelete() {
-    if (!window.confirm(`Delete "${productName}"? This cannot be undone.`)) return;
+    if (!window.confirm(`"${productName}" ডিলিট করবেন? / Delete this product? This cannot be undone.`)) return;
     setIsDeleting(true);
-    const response = await fetch(`/api/admin/products?id=${productId}`, { method: "DELETE" });
-    if (response.ok) {
-      window.location.reload();
-    } else {
+    try {
+      const response = await fetch(`/api/admin/products?id=${productId}`, { method: "DELETE" });
+      if (response.ok) {
+        window.location.href = "/admin/products?deleted=1";
+        return;
+      }
       const body = await response.json().catch(() => null);
-      window.alert(body?.error?.message ?? "Could not delete the product.");
-      setIsDeleting(false);
+      window.alert(
+        `⚠️ ${body?.error?.message ?? "ডিলিট হয়নি, আবার চেষ্টা করুন। / Could not delete the product."}`,
+      );
+    } catch {
+      window.alert("⚠️ নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন। / Network error. Please try again.");
     }
+    setIsDeleting(false);
   }
 
   return (
@@ -23,9 +29,9 @@ export function DeleteProductButton({ productId, productName }: { productId: str
       type="button"
       onClick={handleDelete}
       disabled={isDeleting}
-      className="text-sm font-semibold text-red-600 underline disabled:opacity-50"
+      className="rounded border border-red-300 px-3 py-1.5 text-sm font-bold text-red-600 disabled:opacity-50"
     >
-      {isDeleting ? "Deleting…" : "Delete"}
+      {isDeleting ? "Deleting…" : "🗑️ Delete"}
     </button>
   );
 }

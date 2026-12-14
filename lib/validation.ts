@@ -33,14 +33,52 @@ export const checkoutSchema = z.object({
     .max(50),
 });
 
+export const DEFAULT_PRODUCT_IMAGE =
+  "https://picsum.photos/seed/mount-product/600/600";
+
+// Admin-friendly product input: description and image are optional, a
+// missing https:// on the image link is added automatically, and prices
+// are rounded to whole taka. Still whitelist-validated (http/https only).
 export const productSchema = z.object({
-  name: z.string().trim().min(2).max(160),
-  description: z.string().trim().min(2).max(2000),
-  price: z.number().int().min(1).max(10_000_000),
-  comparePrice: z.number().int().min(1).max(10_000_000).nullable().optional(),
-  imageUrl: z.string().trim().url().max(500),
+  name: z
+    .string()
+    .trim()
+    .min(2, "প্রোডাক্টের নাম দিন (কমপক্ষে ২ অক্ষর) / Product name is required")
+    .max(160),
+  description: z.string().trim().max(2000).optional().default(""),
+  price: z
+    .number({ message: "দাম দিন / Price is required" })
+    .transform((value) => Math.round(value))
+    .pipe(z.number().int().min(1, "দাম কমপক্ষে ৳1 হতে হবে / Price must be at least ৳1").max(10_000_000)),
+  comparePrice: z
+    .number()
+    .transform((value) => Math.round(value))
+    .pipe(z.number().int().min(1).max(10_000_000))
+    .nullable()
+    .optional(),
+  imageUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .optional()
+    .default("")
+    .transform((value) => {
+      if (!value) return DEFAULT_PRODUCT_IMAGE;
+      return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    })
+    .pipe(
+      z
+        .string()
+        .url("ছবির লিংক ঠিক নেই / Image link is not a valid URL")
+        .refine((value) => /^https:\/\//i.test(value), {
+          message: "ছবির লিংক https:// দিয়ে শুরু হতে হবে / Image link must start with https://",
+        }),
+    ),
   category: z.string().trim().min(2).max(60),
-  stock: z.number().int().min(0).max(100_000),
+  stock: z
+    .number()
+    .transform((value) => Math.max(0, Math.round(value)))
+    .pipe(z.number().int().min(0).max(100_000)),
   isFlashSale: z.boolean().optional(),
 });
 

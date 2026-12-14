@@ -8,9 +8,9 @@ import { DeleteProductButton } from "@/components/AdminActions";
 export default async function AdminProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ edit?: string }>;
+  searchParams: Promise<{ edit?: string; added?: string; updated?: string; deleted?: string }>;
 }) {
-  const { edit } = await searchParams;
+  const { edit, added, updated, deleted } = await searchParams;
   const [products, editingProduct] = await Promise.all([
     prisma.product.findMany({ orderBy: { createdAt: "desc" } }),
     edit ? prisma.product.findUnique({ where: { id: edit } }) : Promise.resolve(null),
@@ -19,6 +19,19 @@ export default async function AdminProductsPage({
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Products ({products.length})</h1>
+      {(added || updated || deleted) && (
+        <p
+          role="status"
+          className="rounded border border-green-300 bg-green-50 px-3 py-2 font-semibold text-green-800"
+        >
+          ✅{" "}
+          {added
+            ? "প্রোডাক্ট যোগ হয়েছে! নিচের তালিকায় দেখুন। / Product added successfully."
+            : updated
+              ? "প্রোডাক্ট আপডেট হয়েছে! / Product updated successfully."
+              : "প্রোডাক্ট ডিলিট হয়েছে। / Product deleted."}
+        </p>
+      )}
       <ProductForm
         key={editingProduct?.id ?? "new"}
         initialProduct={
@@ -46,7 +59,7 @@ export default async function AdminProductsPage({
               <th className="p-3">Price</th>
               <th className="p-3">Stock</th>
               <th className="p-3">Sold</th>
-              <th className="p-3">Actions</th>
+              <th className="sticky right-0 bg-gray-50 p-3">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -73,10 +86,10 @@ export default async function AdminProductsPage({
                   {product.stock}
                 </td>
                 <td className="p-3">{product.soldCount}</td>
-                <td className="space-x-3 whitespace-nowrap p-3">
+                <td className="sticky right-0 space-x-2 whitespace-nowrap bg-white p-3 shadow-[-4px_0_6px_rgba(0,0,0,0.06)]">
                   <Link
                     href={`/admin/products?edit=${product.id}`}
-                    className="font-semibold text-[#f85606] underline"
+                    className="inline-block rounded border border-orange-300 px-3 py-1.5 font-bold text-[#f85606]"
                   >
                     Edit
                   </Link>

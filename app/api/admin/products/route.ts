@@ -64,7 +64,9 @@ export async function DELETE(request: Request) {
   // break order history, so refuse in that case.
   const orderItemCount = await prisma.orderItem.count({ where: { productId: id } });
   if (orderItemCount > 0) {
-    return badRequest("This product has orders and cannot be deleted. Set stock to 0 instead.");
+    return badRequest(
+      "এই প্রোডাক্টে অর্ডার আছে, তাই ডিলিট করা যাবে না। Stock 0 করে দিন। / This product has orders and cannot be deleted. Set stock to 0 instead.",
+    );
   }
   await prisma.product.delete({ where: { id } });
   return ok({ deleted: true });
